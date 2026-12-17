@@ -21,19 +21,24 @@ namespace CozyGame.Interaction
         private GrabbablePhysicsObject _hoveredObject;
         private GrabbablePhysicsObject _grabbedObject;
         private GrabbablePhysicsObject _pendingContainer;
+        private GrabbablePhysicsObject _lastClickedFigure;
 
         private Vector3 _hoverHitPoint;
         private Vector3 _pendingContainerHitPoint;
         private float _liftOffset;
         private float _fallbackDistance;
         private float _containerPressTime;
+        private float _figurePressTime;
+        private float _lastFigureClickTime;
         private Vector2 _containerPressPointer;
         private Vector3 _frozenHoldPosition;
         private bool _wasRotatingLastFrame;
+        private bool _isInteractionEnabled = true;
         private HandCursorState _currentCursorState;
 
         public event Action<HandCursorState> CursorStateChanged;
         public event Action<GrabbablePhysicsObject> ContainerClicked;
+        public event Action<GrabbablePhysicsObject> HoverChanged;
 
         public bool IsObjectHeld => _grabbedObject != null || _pendingContainer != null;
 
@@ -45,6 +50,11 @@ namespace CozyGame.Interaction
 
         private void Update()
         {
+            if (!_isInteractionEnabled)
+            {
+                return;
+            }
+
             UpdateScrollLift();
 
             if (_pendingContainer != null)
@@ -78,12 +88,12 @@ namespace CozyGame.Interaction
 
         private void HandlePrimaryPressed()
         {
-            if (_hoveredObject == null)
+            if (!_isInteractionEnabled || _hoveredObject == null)
             {
                 return;
             }
 
-            if (_hoveredObject.IsContainer)
+            if (_hoveredObject.IsContainer && !IsEmptyContainer(_hoveredObject))
             {
                 _pendingContainer = _hoveredObject;
                 _pendingContainerHitPoint = _hoverHitPoint;
@@ -92,6 +102,14 @@ namespace CozyGame.Interaction
                 return;
             }
 
+            if (_hoveredObject == _lastClickedFigure && Time.unscaledTime - _lastFigureClickTime <= _config.DoubleClickSeconds)
+            {
+                _lastClickedFigure = null;
+                _hoveredObject.StandUpright();
+                return;
+            }
+
+            _figurePressTime = Time.unscaledTime;
             StartGrab(_hoveredObject, _hoverHitPoint);
         }
 
@@ -107,9 +125,21 @@ namespace CozyGame.Interaction
 
             if (_grabbedObject != null)
             {
-                _grabbedObject.EndGrab();
+                GrabbablePhysicsObject released = _grabbedObject;
+                released.EndGrab();
                 _grabbedObject = null;
                 _wasRotatingLastFrame = false;
+
+                if (!released.IsContainer && Time.unscaledTime - _figurePressTime <= _config.HoldThresholdSeconds)
+                {
+                    _lastClickedFigure = released;
+                    _lastFigureClickTime = Time.unscaledTime;
+                }
+                else
+                {
+                    _lastClickedFigure = null;
+                }
+
                 UpdateHover();
             }
         }
@@ -130,7 +160,7 @@ namespace CozyGame.Interaction
         private void StartGrab(GrabbablePhysicsObject target, Vector3 hitPoint)
         {
             _grabbedObject = target;
-            _hoveredObject = null;
+            SetHovered(null);
             _liftOffset = _config.MinLiftOffset;
             _fallbackDistance = Mathf.Clamp(Vector3.Distance(_playerCamera.transform.position, hitPoint), 0.8f, _config.MaxReachDistance);
             _wasRotatingLastFrame = false;
@@ -180,15 +210,63 @@ namespace CozyGame.Interaction
             {
                 if (hit.collider.TryGetComponent(out GrabbablePhysicsObject grabbable))
                 {
-                    _hoveredObject = grabbable;
+                    SetHovered(grabbable);
                     _hoverHitPoint = hit.point;
                     SetCursorState(HandCursorState.Hover);
                     return;
                 }
             }
 
-            _hoveredObject = null;
+            SetHovered(null);
             SetCursorState(HandCursorState.Idle);
+        }
+
+        public void ForceGrab(GrabbablePhysicsObject target)
+        {
+            StartGrab(target, target.CurrentPosition);
+        }
+
+        public void SetMinigameCursorState(HandCursorState state)
+        {
+            if (_isInteractionEnabled)
+            {
+                return;
+            }
+
+            SetCursorState(state);
+        }
+
+        public void SetInteractionEnabled(bool isEnabled)
+        {
+            _isInteractionEnabled = isEnabled;
+
+            if (!isEnabled)
+            {
+                SetHovered(null);
+                _pendingContainer = null;
+                SetCursorState(HandCursorState.Idle);
+            }
+        }
+
+        private void SetHovered(GrabbablePhysicsObject target)
+        {
+            if (_hoveredObject == target)
+            {
+                return;
+            }
+
+            if (_hoveredObject != null)
+            {
+                _hoveredObject.SetHighlighted(false, _config.HighlightColor, _config.HighlightStrength);
+            }
+
+            _hoveredObject = target;
+            HoverChanged?.Invoke(target);
+
+            if (target != null)
+            {
+                target.SetHighlighted(true, _config.HighlightColor, _config.HighlightStrength);
+            }
         }
 
         private void UpdateScrollLift()
@@ -204,6 +282,13 @@ namespace CozyGame.Interaction
                 float step = Mathf.Sign(scroll) * _config.ScrollLiftStep;
                 _liftOffset = Mathf.Clamp(_liftOffset + step, _config.MinLiftOffset, _config.MaxLiftOffset);
             }
+        }
+
+        private bool IsEmptyContainer(GrabbablePhysicsObject target)
+        {
+            return target.TryGetComponent(out ContainerOpenable openable)
+                && openable.Type == ContainerType.Bag
+                && openable.State == ContainerOpenState.Empty;
         }
 
         private void SetCursorState(HandCursorState state)

@@ -11,7 +11,13 @@ namespace CozyGame.Interaction
         [SerializeField] private float _throwVelocityMultiplier = 1f;
         [SerializeField] private float _maxThrowSpeed = 14f;
         [SerializeField] private float _rotateSensitivity = 0.35f;
+        [SerializeField] private float _uprightHopSpeed = 1.1f;
+        [SerializeField] private Renderer[] _highlightRenderers;
 
+        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+
+        private Color[] _baseColors;
+        private MaterialPropertyBlock _propertyBlock;
         private Vector3 _localGrabPoint;
         private Vector3 _targetPosition;
         private Vector3 _smoothedVelocity;
@@ -27,6 +33,13 @@ namespace CozyGame.Interaction
 
         private void Awake()
         {
+            _propertyBlock = new MaterialPropertyBlock();
+            _baseColors = new Color[_highlightRenderers.Length];
+            for (int i = 0; i < _highlightRenderers.Length; i++)
+            {
+                _baseColors[i] = _highlightRenderers[i].sharedMaterial.GetColor(BaseColorId);
+            }
+
             _defaultLinearDamping = _rigidbody.linearDamping;
             _defaultAngularDamping = _rigidbody.angularDamping;
         }
@@ -63,6 +76,60 @@ namespace CozyGame.Interaction
             _rigidbody.useGravity = false;
             _rigidbody.linearDamping = 6f;
             _rigidbody.angularDamping = 12f;
+        }
+
+        public void StandUpright()
+        {
+            Vector3 euler = _rigidbody.rotation.eulerAngles;
+            Quaternion upright = Quaternion.Euler(0f, euler.y, 0f);
+            _rigidbody.rotation = upright;
+            _rigidbody.MoveRotation(upright);
+            _rigidbody.angularVelocity = Vector3.zero;
+            _rigidbody.linearVelocity = new Vector3(0f, _uprightHopSpeed, 0f);
+        }
+
+        public void SetCavityPhysicsMode(bool isFreeInsideCavity)
+        {
+            _isGrabbed = false;
+            _hasPendingRotation = false;
+
+            if (isFreeInsideCavity)
+            {
+                _rigidbody.isKinematic = false;
+                _rigidbody.useGravity = true;
+                _rigidbody.linearDamping = 2f;
+                _rigidbody.angularDamping = 3f;
+            }
+            else
+            {
+                if (!_rigidbody.isKinematic)
+                {
+                    _rigidbody.linearVelocity = Vector3.zero;
+                    _rigidbody.angularVelocity = Vector3.zero;
+                }
+                _rigidbody.isKinematic = true;
+            }
+        }
+
+        public void SetHighlighted(bool isHighlighted, Color color, float strength)
+        {
+            for (int i = 0; i < _highlightRenderers.Length; i++)
+            {
+                _highlightRenderers[i].GetPropertyBlock(_propertyBlock);
+                _propertyBlock.SetColor(BaseColorId, isHighlighted ? Color.Lerp(_baseColors[i], color, strength) : _baseColors[i]);
+                _highlightRenderers[i].SetPropertyBlock(_propertyBlock);
+            }
+        }
+
+        public void SetInspectMode(bool isInspecting)
+        {
+            if (isInspecting && !_rigidbody.isKinematic)
+            {
+                _rigidbody.linearVelocity = Vector3.zero;
+                _rigidbody.angularVelocity = Vector3.zero;
+            }
+
+            _rigidbody.isKinematic = isInspecting;
         }
 
         public void SetGrabTarget(Vector3 worldPosition)
