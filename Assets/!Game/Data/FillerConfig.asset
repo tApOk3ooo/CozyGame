@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d1a1c9db7a637c49a5b8417338af041, type: 3}
+  m_Name: FillerConfig
+  m_EditorClassIdentifier: Assembly-CSharp::CozyGame.VFX.FillerConfigSO
+  _pieceLifetime: 30
+  _prewarmPerType: 20
+  _foamPiecePrefab: {fileID: 5391355693632586803, guid: 092814967901c364b95237148b9556c2, type: 3}
+  _kraftPiecePrefab: {fileID: 7561821928583298011, guid: def9ec785ccdba940b673a01353b6f19, type: 3}
+  _bagTearVfxCount: 12
+  _bagTearPhysicalCount: 3
+<<<<<<< Updated upstream
+  _extractVfxCount: 18
+=======
+  _extractVfxCount: 30
+>>>>>>> Stashed changes
+  _extractPhysicalCount: 5
+  _spillVfxCount: 10
+  _spillPhysicalCount: 4
+  _maxSpillsPerContainer: 3
+  _spillCooldown: 0.6
+  _ejectSpeedMin: 0.45
+  _ejectSpeedMax: 0.95
+  _ejectSpread: 0.35
+  _ejectSpin: 10
