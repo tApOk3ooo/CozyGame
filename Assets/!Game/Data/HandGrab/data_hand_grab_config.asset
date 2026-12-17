@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9cb6773ab1e364443b803da595dbaed7, type: 3}
-  m_Name: HandGrabConfig
+  m_Name: data_hand_grab_config
   m_EditorClassIdentifier: Assembly-CSharp::CozyGame.Interaction.HandGrabConfigSO
   _maxReachDistance: 1.8
   _defaultHoverHeight: 0.25

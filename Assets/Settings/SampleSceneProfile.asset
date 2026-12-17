@@ -151,15 +151,6 @@ MonoBehaviour:
   active: 1
   lift:
     m_OverrideState: 0
-<<<<<<< Updated upstream
-    m_Value: {x: 1, y: 1, z: 1, w: 0}
-  gamma:
-    m_OverrideState: 0
-    m_Value: {x: 1, y: 1, z: 1, w: 0}
-  gain:
-    m_OverrideState: 0
-    m_Value: {x: 1, y: 1, z: 1, w: 0}
-=======
     m_Value: {x: 1, y: 1, z: 1, w: -0.055619963}
   gamma:
     m_OverrideState: 0
@@ -167,7 +158,6 @@ MonoBehaviour:
   gain:
     m_OverrideState: 1
     m_Value: {x: 1, y: 1, z: 1, w: 0.08111312}
->>>>>>> Stashed changes
 --- !u!114 &7391319092446245454
 MonoBehaviour:
   m_ObjectHideFlags: 3

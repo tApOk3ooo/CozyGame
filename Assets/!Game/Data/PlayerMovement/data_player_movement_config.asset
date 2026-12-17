@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7109cfe01b0a40b4fa7ec6eeb52891b4, type: 3}
-  m_Name: PlayerMovementConfig
+  m_Name: data_player_movement_config
   m_EditorClassIdentifier: Assembly-CSharp::CozyGame.Player.PlayerMovementConfigSO
   _moveSpeed: 3.2
   _acceleration: 14

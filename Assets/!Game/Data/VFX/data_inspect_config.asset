@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7c2e41c130bbbf1488f72a8a837a7b37, type: 3}
-  m_Name: InspectConfig
+  m_Name: data_inspect_config
   m_EditorClassIdentifier: Assembly-CSharp::CozyGame.Interaction.InspectConfigSO
   _distanceFromCamera: 0.55
   _verticalOffset: -0.09

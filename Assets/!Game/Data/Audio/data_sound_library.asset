@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8eafd784ac64d6e4c9fdcdde1c226cf1, type: 3}
-  m_Name: SoundLibrary
+  m_Name: data_sound_library
   m_EditorClassIdentifier: Assembly-CSharp::CozyGame.Audio.SoundLibrarySO
   _entries:
   - _id: 0

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13c161e601a8a684aa2dfaabb0ae51fe, type: 3}
-  m_Name: FigurePool
+  m_Name: data_figure_pool
   m_EditorClassIdentifier: Assembly-CSharp::CozyGame.Data.FigurePoolSO
   _figures:
   - {fileID: 11400000, guid: fe3139d0be0e5b3428d76347a1d20e79, type: 2}

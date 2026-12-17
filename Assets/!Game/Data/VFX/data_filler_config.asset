@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9d1a1c9db7a637c49a5b8417338af041, type: 3}
-  m_Name: FillerConfig
+  m_Name: data_filler_config
   m_EditorClassIdentifier: Assembly-CSharp::CozyGame.VFX.FillerConfigSO
   _pieceLifetime: 30
   _prewarmPerType: 20
@@ -18,11 +18,7 @@ MonoBehaviour:
   _kraftPiecePrefab: {fileID: 7561821928583298011, guid: def9ec785ccdba940b673a01353b6f19, type: 3}
   _bagTearVfxCount: 12
   _bagTearPhysicalCount: 3
-<<<<<<< Updated upstream
-  _extractVfxCount: 18
-=======
   _extractVfxCount: 30
->>>>>>> Stashed changes
   _extractPhysicalCount: 5
   _spillVfxCount: 10
   _spillPhysicalCount: 4

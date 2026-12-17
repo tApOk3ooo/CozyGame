@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66f1df161316b3b499954404ec5320fe, type: 3}
-  m_Name: Figure_Bot
+  m_Name: data_figure_2
   m_EditorClassIdentifier: Assembly-CSharp::CozyGame.Data.FigureDefinitionSO
-  _id: bot
-  _displayName: Pocket Bot
-  _prefab: {fileID: 3898410431003161990, guid: 14f6da09595a74b459f8b57e7ae6ebde, type: 3}
+  _id: cat
+  _displayName: Cozy Cat
+  _prefab: {fileID: 6090293307646900186, guid: e35ced9a5137c9d4eb9b0a59915deeb3, type: 3}
   _spawnWeight: 1
