@@ -12,13 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cb6773ab1e364443b803da595dbaed7, type: 3}
   m_Name: HandGrabConfig
   m_EditorClassIdentifier: Assembly-CSharp::CozyGame.Interaction.HandGrabConfigSO
-  _maxReachDistance: 3.5
+  _maxReachDistance: 1.8
   _defaultHoverHeight: 0.25
   _minLiftOffset: 0.05
   _maxLiftOffset: 1.2
   _scrollLiftStep: 0.1
-  _holdThresholdSeconds: 0.18
-  _dragPixelThreshold: 8
+  _holdThresholdSeconds: 0.35
+  _dragPixelThreshold: 32
+  _doubleClickSeconds: 0.32
+  _highlightColor: {r: 1, g: 0.93, b: 0.55, a: 1}
+  _highlightStrength: 0.35
   _grabbableLayerMask:
     serializedVersion: 2
     m_Bits: 128
