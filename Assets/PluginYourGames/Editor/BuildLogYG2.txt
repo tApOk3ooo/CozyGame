@@ -1,0 +1,3 @@
+﻿Build path: C:/Users/tapok/.gemini/antigravity/brain/5f48ad88-d8ee-449a-860e-af716f8da5af/scratch/WebGL_Test
+Build number: 0
+PluginYG version: 2.0092

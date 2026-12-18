@@ -25,7 +25,7 @@ namespace CozyGame.Input
 
         public Vector2 MoveInput => _moveAction.ReadValue<Vector2>();
         public Vector2 LookDelta => _lookAction.ReadValue<Vector2>();
-        public Vector2 PointerPosition => _pointerPositionAction.ReadValue<Vector2>();
+        public Vector2 PointerPosition => ReadPointerPosition();
         public float ScrollDelta => _scrollAction.ReadValue<Vector2>().y;
         public bool IsPrimaryHeld => _primaryAction.IsPressed();
         public bool IsSecondaryHeld => _secondaryAction.IsPressed();
@@ -98,6 +98,22 @@ namespace CozyGame.Input
         private void HandleSecondaryCanceled(InputAction.CallbackContext context)
         {
             SecondaryReleased?.Invoke();
+        }
+
+        private Vector2 ReadPointerPosition()
+        {
+            Vector2 pos = _pointerPositionAction.ReadValue<Vector2>();
+            if (pos.sqrMagnitude > 0.001f)
+            {
+                return pos;
+            }
+
+            if (Mouse.current != null)
+            {
+                return Mouse.current.position.ReadValue();
+            }
+
+            return pos;
         }
     }
 }

@@ -1,7 +1,7 @@
 using CozyGame.Input;
 using CozyGame.Interaction;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace CozyGame.UI
 {
@@ -11,7 +11,7 @@ namespace CozyGame.UI
         [SerializeField] private PhysicsHandGrabber _grabber;
         [SerializeField] private ContainerInspector _inspector;
         [SerializeField] private CanvasGroup _canvasGroup;
-        [SerializeField] private Text _hintText;
+        [SerializeField] private TMP_Text _hintText;
         [SerializeField] private float _walkDismissTime = 0.4f;
         [SerializeField] private float _fadeSpeed = 8f;
 
@@ -103,16 +103,16 @@ namespace CozyGame.UI
                 _targetAlpha = 1f;
                 bool isOpenable = _hoveredTarget.TryGetComponent(out ContainerOpenable openable)
                     && !(openable.Type == ContainerType.Bag && openable.State == ContainerOpenState.Empty);
-                _hintText.text = isOpenable
+                _hintText.SetText(isOpenable
                     ? "ЛКМ (клик) - открыть  |  ЛКМ (удержать) — взять"
-                    : "ЛКМ - взять  |  ЛКМ×2 — выровнять  |  ЛКМ+ПКМ — крутить";
+                    : "ЛКМ - взять  |  ЛКМ×2 — выровнять  |  ЛКМ+ПКМ — крутить");
                 return;
             }
 
             if (!_hasWalked)
             {
                 _targetAlpha = 1f;
-                _hintText.text = "WASD - ходить";
+                _hintText.SetText("WASD - ходить");
                 return;
             }
 
@@ -125,30 +125,30 @@ namespace CozyGame.UI
             {
                 if (!_inspectedContainer.IsLidOpen && !_inspectedContainer.HasLidProgress)
                 {
-                    _hintText.text = "Потяните крышку вверх  |  ПКМ (удержать) — крутить  |  ПКМ (клик) — выход";
+                    _hintText.SetText("Потяните крышку вверх  |  ПКМ (удержать) — крутить  |  ПКМ (клик) — выход");
                 }
                 else if (!_inspectedContainer.IsLidOpen)
                 {
-                    _hintText.text = "Крышку вверх — открыть  |  вниз — закрыть  |  ПКМ — крутить/выход";
+                    _hintText.SetText("Крышку вверх — открыть  |  вниз — закрыть  |  ПКМ — крутить/выход");
                 }
                 else if (_inspectedContainer.State == ContainerOpenState.Opened)
                 {
-                    _hintText.text = "Потяните фигурку вверх  |  Крышку вниз — закрыть  |  ПКМ — крутить/выход";
+                    _hintText.SetText("Потяните фигурку вверх  |  Крышку вниз — закрыть  |  ПКМ — крутить/выход");
                 }
                 else
                 {
-                    _hintText.text = "Потяните крышку вниз — закрыть  |  ПКМ (удержать) — крутить  |  ПКМ (клик) — выход";
+                    _hintText.SetText("Потяните крышку вниз — закрыть  |  ПКМ (удержать) — крутить  |  ПКМ (клик) — выход");
                 }
                 return;
             }
 
             if (_inspectedContainer.State == ContainerOpenState.Closed)
             {
-                _hintText.text = "Потяните ленту влево или вправо  |  ПКМ (удержать) — крутить  |  ПКМ (клик) — выход";
+                _hintText.SetText("Потяните ленту влево или вправо  |  ПКМ (удержать) — крутить  |  ПКМ (клик) — выход");
             }
             else if (_inspectedContainer.State == ContainerOpenState.Opened)
             {
-                _hintText.text = "Потяните фигурку вверх  |  ПКМ (удержать) — крутить  |  ПКМ (клик) — выход";
+                _hintText.SetText("Потяните фигурку вверх  |  ПКМ (удержать) — крутить  |  ПКМ (клик) — выход");
             }
             else
             {

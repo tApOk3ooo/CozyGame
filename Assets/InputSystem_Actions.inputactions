@@ -521,10 +521,21 @@
                 {
                     "name": "",
                     "id": "b1b2c3d4-2222-4444-8888-222222222201",
-                    "path": "<Pointer>/position",
+                    "path": "<Mouse>/position",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";Keyboard&Mouse",
+                    "groups": "Keyboard&Mouse",
+                    "action": "PointerPosition",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b1b2c3d4-2222-4444-8888-222222222206",
+                    "path": "<Touchscreen>/touch*/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Touch",
                     "action": "PointerPosition",
                     "isComposite": false,
                     "isPartOfComposite": false

@@ -19,7 +19,9 @@ namespace CozyGame.UI
         private void OnEnable()
         {
             Cursor.visible = false;
+#if !UNITY_WEBGL || UNITY_EDITOR
             Cursor.lockState = CursorLockMode.Confined;
+#endif
             _handGrabber.CursorStateChanged += HandleCursorStateChanged;
         }
 
@@ -30,7 +32,14 @@ namespace CozyGame.UI
                 return;
             }
 
-            _cursorTransform.position = _input.PointerPosition;
+            Vector2 pointer = _input.PointerPosition;
+            if (pointer.sqrMagnitude < 0.001f)
+            {
+                _cursorTransform.position = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
+                return;
+            }
+
+            _cursorTransform.position = pointer;
         }
 
         private void OnDisable()

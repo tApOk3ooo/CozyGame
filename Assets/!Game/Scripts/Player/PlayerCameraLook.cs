@@ -15,6 +15,9 @@ namespace CozyGame.Player
         private float _pitch;
         private bool _isLookEnabled = true;
         private bool _isEdgeLookSuppressed;
+        private bool _hasPointerInitialized;
+        private bool _hasPointerMoved;
+        private Vector2 _initialPointer;
 
         private void Start()
         {
@@ -23,7 +26,7 @@ namespace CozyGame.Player
 
         private void LateUpdate()
         {
-            if (!_isLookEnabled || !Application.isFocused)
+            if (!_isLookEnabled || !Application.isFocused || Screen.width <= 0 || Screen.height <= 0)
             {
                 return;
             }
@@ -35,6 +38,11 @@ namespace CozyGame.Player
             }
 
             Vector2 pointer = _input.PointerPosition;
+            if (!IsPointerReady(pointer))
+            {
+                return;
+            }
+
             Vector2 normalized = new Vector2(pointer.x / Screen.width, pointer.y / Screen.height);
 
             if (normalized.x < 0f || normalized.x > 1f || normalized.y < 0f || normalized.y > 1f)
@@ -66,6 +74,33 @@ namespace CozyGame.Player
         public void SetLookEnabled(bool isEnabled)
         {
             _isLookEnabled = isEnabled;
+        }
+
+        private bool IsPointerReady(Vector2 pointer)
+        {
+            if (pointer.sqrMagnitude < 0.001f)
+            {
+                return false;
+            }
+
+            if (!_hasPointerInitialized)
+            {
+                _hasPointerInitialized = true;
+                _initialPointer = pointer;
+                return false;
+            }
+
+            if (!_hasPointerMoved)
+            {
+                if ((pointer - _initialPointer).sqrMagnitude < 1f)
+                {
+                    return false;
+                }
+
+                _hasPointerMoved = true;
+            }
+
+            return true;
         }
 
         private float GetEdgeFactor(float normalizedAxis)
