@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66f1df161316b3b499954404ec5320fe, type: 3}
   m_Name: data_figure_2
   m_EditorClassIdentifier: Assembly-CSharp::CozyGame.Data.FigureDefinitionSO
-  _id: cat
-  _displayName: Cozy Cat
-  _prefab: {fileID: 6090293307646900186, guid: e35ced9a5137c9d4eb9b0a59915deeb3, type: 3}
+  _id: canned_food_mp_1
+  _displayName: Canned Food
+  _prefab: {fileID: 7515513039653579393, guid: 552704a1057765f4a8711ed1e372a024, type: 3}
   _spawnWeight: 1

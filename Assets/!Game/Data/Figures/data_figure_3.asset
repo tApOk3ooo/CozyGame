@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66f1df161316b3b499954404ec5320fe, type: 3}
   m_Name: data_figure_3
   m_EditorClassIdentifier: Assembly-CSharp::CozyGame.Data.FigureDefinitionSO
-  _id: duck
-  _displayName: Sunny Duck
-  _prefab: {fileID: 3235807867119433352, guid: c86fa081a65693b42b4b43e029862b23, type: 3}
+  _id: fork_mp_1
+  _displayName: Fork
+  _prefab: {fileID: 7517962807659254954, guid: 3a7bff0edb0e53345bca75c9cb1e99b9, type: 3}
   _spawnWeight: 1

@@ -13,6 +13,27 @@ MonoBehaviour:
   m_Name: data_figure_pool
   m_EditorClassIdentifier: Assembly-CSharp::CozyGame.Data.FigurePoolSO
   _figures:
-  - {fileID: 11400000, guid: fe3139d0be0e5b3428d76347a1d20e79, type: 2}
   - {fileID: 11400000, guid: 1d3b6c7b13ecf044293d39f48b2b4125, type: 2}
+  - {fileID: 11400000, guid: fe3139d0be0e5b3428d76347a1d20e79, type: 2}
   - {fileID: 11400000, guid: 11e3365e628227445bed1774e82560e5, type: 2}
+  - {fileID: 11400000, guid: 83b56a5b3da93354daae6aa54bdf36ee, type: 2}
+  - {fileID: 11400000, guid: 96bffed2cc8e3a94c90cbe0a46f894f0, type: 2}
+  - {fileID: 11400000, guid: b68625c288a739244a930f9e0f5e5cbb, type: 2}
+  - {fileID: 11400000, guid: 750b55ae7ef59ac48946a10d857b1a33, type: 2}
+  - {fileID: 11400000, guid: 824238abdd527274b9d56a3afac09792, type: 2}
+  - {fileID: 11400000, guid: c9a3f1a9b4da4004e9ad3c6c2743cc32, type: 2}
+  - {fileID: 11400000, guid: 6c67fcafa13f76e4ea8e0c0da4dc1f48, type: 2}
+  - {fileID: 11400000, guid: 4a848be336cebfd4592333f78419f507, type: 2}
+  - {fileID: 11400000, guid: cb11a2bb6b9397341bccee7a742f5481, type: 2}
+  - {fileID: 11400000, guid: 7abb169ccaffb524596ac0eeea7841bf, type: 2}
+  - {fileID: 11400000, guid: ff30d5d9380d2c143b23111344fa4848, type: 2}
+  - {fileID: 11400000, guid: 89d24c9711dffca4c93c8845446a70c9, type: 2}
+  - {fileID: 11400000, guid: 4e4b7d97255c9824a859079d5790a5da, type: 2}
+  - {fileID: 11400000, guid: 2ac723719fcc50c4e80be398d2b033c1, type: 2}
+  - {fileID: 11400000, guid: 37d664cf9df77c14ca157bf2b9baa8ec, type: 2}
+  - {fileID: 11400000, guid: ceb22fdc953ffe04cb6cce4282068657, type: 2}
+  - {fileID: 11400000, guid: 7aa15389f22001f49a601ccf017f677e, type: 2}
+  - {fileID: 11400000, guid: 8a2f71017526a3740bb9d3cf4d85a803, type: 2}
+  - {fileID: 11400000, guid: 076dfa54479eb17458b90ca589cd4d4b, type: 2}
+  - {fileID: 11400000, guid: 10ee373b4f3f80d41af1108dcba79826, type: 2}
+  - {fileID: 11400000, guid: d70c2af067117d343878b14be6688b52, type: 2}

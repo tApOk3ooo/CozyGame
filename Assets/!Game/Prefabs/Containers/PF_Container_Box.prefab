@@ -152,7 +152,7 @@ GameObject:
   - component: {fileID: 1720617925348945712}
   - component: {fileID: 8809308297264931968}
   m_Layer: 7
-  m_Name: pf_container_box
+  m_Name: PF_Container_Box
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -621,7 +621,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6281753563179016358}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: -2432090755550338912, guid: 90b6efb38e6044b42875520c175b78b5, type: 3}
 --- !u!23 &8779557508100192768
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -647,7 +647,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f750c5cba4f619143a392401aceed983, type: 2}
+  - {fileID: 2100000, guid: 1710ce6545d5f6a439dd1acbcc738d28, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5783,7 +5783,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8746368237685160689}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: -2432090755550338912, guid: beafd6d5238a5f247ba087d6ff0759cc, type: 3}
 --- !u!23 &6071829592130989687
 MeshRenderer:
   m_ObjectHideFlags: 0

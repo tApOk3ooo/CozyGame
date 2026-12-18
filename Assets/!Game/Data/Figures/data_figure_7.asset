@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66f1df161316b3b499954404ec5320fe, type: 3}
+  m_Name: data_figure_7
+  m_EditorClassIdentifier: Assembly-CSharp::CozyGame.Data.FigureDefinitionSO
+  _id: pistol_mp_1
+  _displayName: Toy Pistol
+  _prefab: {fileID: 6258619035463049033, guid: 91b2044099a1cba46a3f094e10f1eaa0, type: 3}
+  _spawnWeight: 1

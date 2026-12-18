@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66f1df161316b3b499954404ec5320fe, type: 3}
   m_Name: data_figure_1
   m_EditorClassIdentifier: Assembly-CSharp::CozyGame.Data.FigureDefinitionSO
-  _id: bot
-  _displayName: Pocket Bot
-  _prefab: {fileID: 3898410431003161990, guid: 14f6da09595a74b459f8b57e7ae6ebde, type: 3}
+  _id: cell_phone_3
+  _displayName: Cell Phone
+  _prefab: {fileID: 2031281420852925085, guid: 43a1ba4131278de4891b15495bb8a867, type: 3}
   _spawnWeight: 1
