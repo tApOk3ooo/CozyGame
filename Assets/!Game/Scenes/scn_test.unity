@@ -6393,7 +6393,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4293457404
   m_fontColor: {r: 0.99, g: 0.96, b: 0.91, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -6406,7 +6406,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -7956,6 +7956,10 @@ PrefabInstance:
       propertyPath: _handGrabber
       value: 
       objectReference: {fileID: 1968465642}
+    - target: {fileID: 3214183073726274847, guid: ef0590bdd4d9a8341950d1cc5fc2e083, type: 3}
+      propertyPath: m_MatchWidthOrHeight
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 3584682643438555958, guid: ef0590bdd4d9a8341950d1cc5fc2e083, type: 3}
       propertyPath: _grabber
       value: 
@@ -7968,6 +7972,10 @@ PrefabInstance:
       propertyPath: _inspector
       value: 
       objectReference: {fileID: 1968465647}
+    - target: {fileID: 4391631204786949882, guid: ef0590bdd4d9a8341950d1cc5fc2e083, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 4442622829285680158, guid: ef0590bdd4d9a8341950d1cc5fc2e083, type: 3}
       propertyPath: m_FontData.m_Font
       value: 

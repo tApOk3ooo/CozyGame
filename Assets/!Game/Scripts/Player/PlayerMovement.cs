@@ -14,6 +14,16 @@ namespace CozyGame.Player
         private float _verticalVelocity;
         private bool _isMovementEnabled = true;
 
+        private void OnEnable()
+        {
+            _input.EnsureEnabled();
+        }
+
+        private void Start()
+        {
+            _input.EnsureEnabled();
+        }
+
         private void Update()
         {
             if (!_isMovementEnabled)

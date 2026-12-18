@@ -33,27 +33,7 @@ namespace CozyGame.Input
 
         private void OnEnable()
         {
-            if (_inputActions == null)
-            {
-                return;
-            }
-
-            InputActionMap map = _inputActions.FindActionMap(_actionMapName, throwIfNotFound: true);
-
-            _moveAction = map.FindAction("Move", throwIfNotFound: true);
-            _lookAction = map.FindAction("Look", throwIfNotFound: true);
-            _pointerPositionAction = map.FindAction("PointerPosition", throwIfNotFound: true);
-            _scrollAction = map.FindAction("Scroll", throwIfNotFound: true);
-            _primaryAction = map.FindAction("PrimaryAction", throwIfNotFound: true);
-            _secondaryAction = map.FindAction("SecondaryAction", throwIfNotFound: true);
-            _cameraRotateAction = map.FindAction("CameraRotateHold", throwIfNotFound: true);
-
-            _primaryAction.started += HandlePrimaryStarted;
-            _primaryAction.canceled += HandlePrimaryCanceled;
-            _secondaryAction.started += HandleSecondaryStarted;
-            _secondaryAction.canceled += HandleSecondaryCanceled;
-
-            map.Enable();
+            EnsureEnabled();
         }
 
         private void OnDisable()
@@ -70,14 +50,52 @@ namespace CozyGame.Input
                 _secondaryAction.canceled -= HandleSecondaryCanceled;
             }
 
-            if (_inputActions != null)
+            if (_moveAction != null && _moveAction.actionMap != null)
             {
-                InputActionMap map = _inputActions.FindActionMap(_actionMapName, throwIfNotFound: false);
-                if (map != null)
-                {
-                    map.Disable();
-                }
+                _moveAction.actionMap.Disable();
             }
+
+            _moveAction = null;
+        }
+
+        public void EnsureEnabled()
+        {
+            if (_inputActions == null)
+            {
+                return;
+            }
+
+            if (_moveAction == null)
+            {
+                BindActions();
+            }
+
+            if (_moveAction != null && !_moveAction.actionMap.enabled)
+            {
+                _moveAction.actionMap.Enable();
+            }
+        }
+
+        private void BindActions()
+        {
+            InputActionMap map = _inputActions.FindActionMap(_actionMapName, throwIfNotFound: true);
+
+            _moveAction = map.FindAction("Move", throwIfNotFound: true);
+            _lookAction = map.FindAction("Look", throwIfNotFound: true);
+            _pointerPositionAction = map.FindAction("PointerPosition", throwIfNotFound: true);
+            _scrollAction = map.FindAction("Scroll", throwIfNotFound: true);
+            _primaryAction = map.FindAction("PrimaryAction", throwIfNotFound: true);
+            _secondaryAction = map.FindAction("SecondaryAction", throwIfNotFound: true);
+            _cameraRotateAction = map.FindAction("CameraRotateHold", throwIfNotFound: true);
+
+            _primaryAction.started -= HandlePrimaryStarted;
+            _primaryAction.started += HandlePrimaryStarted;
+            _primaryAction.canceled -= HandlePrimaryCanceled;
+            _primaryAction.canceled += HandlePrimaryCanceled;
+            _secondaryAction.started -= HandleSecondaryStarted;
+            _secondaryAction.started += HandleSecondaryStarted;
+            _secondaryAction.canceled -= HandleSecondaryCanceled;
+            _secondaryAction.canceled += HandleSecondaryCanceled;
         }
 
         private void HandlePrimaryStarted(InputAction.CallbackContext context)
