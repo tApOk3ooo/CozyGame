@@ -189,7 +189,11 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 6300006cca21b2e418c9392589cecf7f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 9432389b28406a24bb3f0f33c3908162, type: 2}
+      objectReference: {fileID: 2100000, guid: 080e79b08af7af54ab3da213a4c74556, type: 2}
+    - target: {fileID: -5754084199372789682, guid: 6300006cca21b2e418c9392589cecf7f, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: c539fe7c865eebb46a37b44eaea7a9c2, type: 2}
     - target: {fileID: 919132149155446097, guid: 6300006cca21b2e418c9392589cecf7f, type: 3}
       propertyPath: m_Name
       value: Visual
